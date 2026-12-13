@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Juntémonos – coordina fechas con tus amigos</title>
+<meta name="description" content="Crea un evento, comparte el link y descubre cuándo coincide todo el grupo.">
+<meta property="og:title" content="Juntémonos – coordina fechas con tus amigos">
+<meta property="og:description" content="Marca tu disponibilidad y descubre cuándo coincide todo el grupo.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FDF7EE">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%85%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap">
+<style>
+:root{--bg:#FDF7EE;--fg:#2E2A46;--mut:#6B6482;--card:#FFFDF9;--bd:#DFD7EE;--line:#E7DFF0;--yes:#7B9B7F;--maybe:#F6B693;--no:#F4EFF8;--acc:#5B3A6E;--lila:#CDB4E6;--peri:#A7B8E8;--malva:#C9789D;--serif:'Playfair Display',Georgia,'Times New Roman',serif;--hand:'Caveat','Segoe Print','Bradley Hand',cursive;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+*{min-width:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+body{margin:0;background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M24 14Q24 24 34 24Q24 24 24 34Q24 24 14 24Q24 24 24 14Z' fill='%23CDB4E6' fill-opacity='.35'/%3E%3Cpath d='M88 78Q88 84 94 84Q88 84 88 90Q88 84 82 84Q88 84 88 78Z' fill='%23A7B8E8' fill-opacity='.35'/%3E%3Ccircle cx='96' cy='22' r='1.6' fill='%23C9789D' fill-opacity='.3'/%3E%3Ccircle cx='30' cy='96' r='1.6' fill='%237B9B7F' fill-opacity='.3'/%3E%3C/svg%3E");color:var(--fg);font:16px/1.5 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+.deco{display:block;width:min(340px,86vw);height:auto;margin:14px auto -6px}
+main{max-width:760px;margin:0 auto;padding:8px 16px 16px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(32px,7vw,44px);line-height:1.08;margin:6px 0 10px;color:var(--fg);text-align:center;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-weight:600;font-size:19px;color:var(--acc);margin:22px 0 8px}
+main>p.mut:first-of-type{text-align:center;max-width:520px;margin:0 auto 8px;font-size:15px}
+.card{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:20px 18px;margin:16px 0;box-shadow:0 10px 24px -18px rgba(91,58,110,.45),0 1px 0 #fff inset}
+.card::after{content:"\2726";position:absolute;top:12px;right:16px;color:var(--lila);font-size:15px;line-height:1;pointer-events:none}
+.card>b:first-child{display:inline-block;background:var(--bd);color:var(--fg);border-radius:999px;padding:5px 16px;font-size:14px;font-weight:600;margin-bottom:6px}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 5px;font-weight:500}
+input{width:100%;box-sizing:border-box;padding:11px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--fg);font:inherit;font-size:16px;min-height:44px}
+input:focus{outline:none;border-color:var(--peri);box-shadow:0 0 0 3px rgba(167,184,232,.45)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+button{font:inherit;font-weight:500;padding:10px 18px;min-height:44px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer;transition:background .15s,border-color .15s}
+button:hover{background:#F7F1FA;border-color:var(--lila)}
+button:focus-visible{outline:3px solid var(--peri);outline-offset:2px}
+button.p{background:var(--acc);color:#FDF7EE;border-color:var(--acc);font-weight:600;box-shadow:0 6px 14px -8px rgba(91,58,110,.7)}
+button.p:hover{background:var(--fg);border-color:var(--fg)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tools button.on{background:#F3ECF9;border-color:var(--malva);box-shadow:0 0 0 2px var(--malva) inset}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:7px;vertical-align:-2px;box-shadow:0 0 0 1px rgba(46,42,70,.18) inset}
+.gw{overflow:auto;max-height:70vh;border:1px solid var(--bd);border-radius:16px;background:var(--card)}
+table{border-collapse:collapse;user-select:none;-webkit-user-select:none}
+th{position:sticky;top:0;background:var(--card);font-size:12px;font-weight:600;color:var(--acc);padding:8px 4px;z-index:2;min-width:64px;border-bottom:1px solid var(--bd)}
+td.t{position:sticky;left:0;background:var(--card);font-size:11px;color:var(--mut);padding:0 8px;white-space:nowrap;z-index:1}
+td.c{height:22px;min-width:64px;border:1px solid var(--line);background:var(--no);touch-action:none}
+td.c.y{background:var(--yes)}td.c.m{background:var(--maybe)}
+.res{border:1px solid var(--bd);border-left:6px solid var(--bd);padding:10px 14px;margin:10px 0;background:var(--bg);border-radius:14px}
+.res.all{border-color:#C9D9C9;border-left-color:var(--yes);background:#F1F5EE}.res.some{border-color:#F6D9C6;border-left-color:var(--maybe);background:#FEF3EA}
+.res b{display:block;font-weight:600}.res small{display:block;color:var(--mut);font-size:13px}
+.mut{color:var(--mut);font-size:14px}
+footer{text-align:center;color:var(--malva);font-family:var(--hand);font-size:22px;font-weight:600;padding:20px 16px 36px}
+footer::before{content:"\2726  \263E  \2726";display:block;font-family:Inter,system-ui,sans-serif;font-size:13px;letter-spacing:.4em;color:var(--lila);margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<svg class="deco" viewBox="0 0 340 80" aria-hidden="true" focusable="false"><defs><mask id="moonm"><rect width="340" height="80" fill="#fff"/><circle cx="177" cy="27" r="14" fill="#000"/></mask><g id="sprig"><path d="M18 66C46 60 74 48 100 30" fill="none" stroke="#7B9B7F" stroke-width="2" stroke-linecap="round"/><ellipse cx="40" cy="56" rx="9" ry="4.2" fill="#7B9B7F" transform="rotate(-40 40 56)"/><ellipse cx="50" cy="62" rx="8" ry="3.8" fill="#93AE95" transform="rotate(20 50 62)"/><ellipse cx="66" cy="45" rx="9" ry="4.2" fill="#7B9B7F" transform="rotate(-55 66 45)"/><ellipse cx="78" cy="50" rx="8" ry="3.8" fill="#93AE95" transform="rotate(5 78 50)"/><g transform="translate(102 28)"><ellipse cx="0" cy="-7" rx="4.6" ry="7" fill="var(--pet)"/><ellipse cx="0" cy="-7" rx="4.6" ry="7" fill="var(--pet)" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4.6" ry="7" fill="var(--pet)" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4.6" ry="7" fill="var(--pet)" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4.6" ry="7" fill="var(--pet)" transform="rotate(288)"/><circle r="3.4" fill="#F6B693"/></g></g></defs><use href="#sprig" style="--pet:#CDB4E6"/><use href="#sprig" style="--pet:#E3A6C1" transform="translate(340 0) scale(-1 1)"/><circle cx="170" cy="32" r="17" fill="#E8B79A" mask="url(#moonm)"/><path d="M140 14Q140 22 148 22Q140 22 140 30Q140 22 132 22Q140 22 140 14Z" fill="#2E2A46"/><path d="M204 40Q204 46 210 46Q204 46 204 52Q204 46 198 46Q204 46 204 40Z" fill="#C9789D"/><path d="M196 8Q196 12 200 12Q196 12 196 16Q196 12 192 12Q196 12 196 8Z" fill="#A7B8E8"/><path d="M152 56Q152 60 156 60Q152 60 152 64Q152 60 148 60Q152 60 152 56Z" fill="#CDB4E6"/></svg>
+<main id="app"></main>
+<footer>Hecho por Karenina Vásquez</footer>
+
+<!-- Firebase (base de datos gratuita). No hace falta tocar estas líneas. -->
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+<!-- Tus datos de Firebase van en config.js (es el único archivo que tienes que editar). -->
+<script src="config.js"></script>
+<script>
+const $app=document.getElementById('app');
+let db=null,uid=null,unsub=null,ready=false,setupProblem='';
+const DOW=['dom','lun','mar','mié','jue','vie','sáb'];
+function el(t,p,...k){const e=document.createElement(t);for(const x in p||{}){if(x==='class')e.className=p[x];else if(x.startsWith('on'))e.addEventListener(x.slice(2),p[x]);else e[x]=p[x]}for(const c of k.flat())if(c!=null)e.append(c);return e}
+function pad(n){return String(n).padStart(2,'0')}
+function dstr(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function pdate(s){const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)}
+function dlabel(s){const d=pdate(s);return DOW[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)}
+function slotsOf(ev){const o=[];for(let h=ev.h0;h<ev.h1;h++){o.push(pad(h)+':00');o.push(pad(h)+':30')}return o}
+function endOf(t){let[h,m]=t.split(':').map(Number);m+=30;if(m>=60){h++;m=0}return pad(h)+':'+pad(m)}
+function rid(){return 'e'+Math.random().toString(36).slice(2,9)}
+function setLoading(m){$app.replaceChildren(el('p',{class:'mut'},m))}
+function msg(x){return x&&x.message||String(x)}
+
+// Lee la configuración de config.js. Acepta tanto "window.JUNTEMONOS_CONFIG = {...}"
+// como el bloque "const firebaseConfig = {...}" copiado tal cual desde Firebase.
+function readConfig(){
+  if(window.JUNTEMONOS_CONFIG)return window.JUNTEMONOS_CONFIG;
+  try{if(typeof firebaseConfig!=='undefined')return firebaseConfig}catch(e){}
+  return null;
+}
+
+async function boot(){
+  window.addEventListener('hashchange',route);
+  route();
+  try{
+    if(typeof firebase==='undefined')throw new Error('No se pudo cargar Firebase. Revisa tu conexión a internet.');
+    const cfg=readConfig();
+    if(!cfg||!cfg.apiKey||!cfg.projectId||/PEGA|AQUI|AQUÍ/i.test(cfg.apiKey+cfg.projectId))
+      throw new Error('Falta configurar la app: abre config.js y pega ahí los datos de tu proyecto de Firebase.');
+    firebase.initializeApp(cfg);
+    db=firebase.firestore();
+    // Cada navegador recibe una identidad anónima que se recuerda en ese aparato.
+    // Así cada persona solo puede cambiar su propia disponibilidad, sin crear cuenta.
+    const auth=firebase.auth();
+    await new Promise((res,rej)=>{
+      const off=auth.onAuthStateChanged(u=>{if(u){off();uid=u.uid;res()}},rej);
+      if(!auth.currentUser)auth.signInAnonymously().catch(e=>{off();rej(e)});
+    });
+    ready=true;
+  }catch(e){
+    console.error(e);
+    setupProblem=msg(e);
+    if(/admin-restricted|operation-not-allowed/.test(setupProblem))
+      setupProblem='Falta activar el acceso "Anónimo" en Firebase (Authentication → Sign-in method).';
+  }
+  route();
+}
+function route(){
+  if(unsub){unsub();unsub=null}
+  const id=location.hash.slice(1);
+  if(id)return viewEvent(id);
+  home();
+}
+function notReady(){return setupProblem||'La app aún se está conectando. Intenta de nuevo en un momento.'}
+
+function home(){
+  const t=new Date(),t2=new Date(t.getTime()+6*864e5);
+  const name=el('input',{placeholder:'Ej: Asado de fin de año',maxLength:100});
+  const f=el('input',{type:'date',value:dstr(t)}),to=el('input',{type:'date',value:dstr(t2)});
+  const h0=el('input',{type:'number',min:0,max:23,value:9}),h1=el('input',{type:'number',min:1,max:24,value:23});
+  const err=el('p',{class:'mut'},setupProblem);
+  const go=el('button',{class:'p',onclick:async()=>{
+    err.textContent='';
+    const a=pdate(f.value),b=pdate(to.value),s=Math.round(+h0.value),e=Math.round(+h1.value);
+    if(!name.value.trim())return err.textContent='Ponle un nombre al evento.';
+    if(!(b>=a))return err.textContent='La fecha final debe ser posterior a la inicial.';
+    const days=Math.round((b-a)/864e5)+1;
+    if(days>14)return err.textContent='Máximo 14 días por evento.';
+    if(!(s>=0&&e<=24&&e>s))return err.textContent='La hora final debe ser mayor que la inicial (entre 0 y 24).';
+    if(!ready)return err.textContent=notReady();
+    const dates=[];for(let i=0;i<days;i++)dates.push(dstr(new Date(a.getFullYear(),a.getMonth(),a.getDate()+i)));
+    const id=rid();
+    try{await db.doc('events/'+id).set({name:name.value.trim(),dates,h0:s,h1:e,created:Date.now(),owner:uid});location.hash=id}
+    catch(x){err.textContent='No se pudo crear el evento: '+msg(x)}
+  }},'Crear evento');
+  $app.replaceChildren(
+    el('h1',{},'📅 Juntémonos'),
+    el('p',{class:'mut'},'Crea un evento, comparte el link por WhatsApp y descubre cuándo coincide todo el grupo.'),
+    el('div',{class:'card'},
+      el('label',{},'Nombre del evento'),name,
+      el('div',{class:'row'},el('div',{},el('label',{},'Desde'),f),el('div',{},el('label',{},'Hasta'),to)),
+      el('div',{class:'row'},el('div',{},el('label',{},'Hora inicio (0–23)'),h0),el('div',{},el('label',{},'Hora término (1–24)'),h1)),
+      el('p'),go,err));
+}
+
+function viewEvent(id){
+  if(setupProblem)return setLoading(setupProblem);
+  if(!ready)return setLoading('Cargando…');
+  setLoading('Cargando evento…');
+  const timer=setTimeout(()=>setLoading('No se pudo cargar el evento. Revisa tu conexión.'),10000);
+  db.doc('events/'+id).get().then(s=>{
+    clearTimeout(timer);
+    if(!s.exists)return setLoading('Este evento no existe.');
+    const ev=s.data();
+    let people=[];
+    unsub=db.collection('events/'+id+'/avail').onSnapshot(q=>{people=q.docs.map(d=>({id:d.id,...d.data()}));if(window.__rerender)window.__rerender(people)},e=>console.error(e));
+    buildEvent(id,ev,()=>people);
+  }).catch(e=>{clearTimeout(timer);setLoading('Error: '+msg(e))});
+}
+
+function buildEvent(id,ev,getPeople){
+  const slots=slotsOf(ev);
+  let mine={},name='',tool='y';
+  const nameIn=el('input',{placeholder:'Tu nombre',maxLength:60,oninput:e=>{name=e.target.value}});
+  const status=el('span',{class:'mut'});
+  const cells={};
+  const tbl=el('table');
+  const head=el('tr',{},el('th'),...ev.dates.map(d=>el('th',{},dlabel(d))));
+  tbl.append(head);
+  for(const t of slots){
+    const tr=el('tr',{},el('td',{class:'t'},t.endsWith(':00')?t:''));
+    for(const d of ev.dates){const k=d+'|'+t;const c=el('td',{class:'c'});c.dataset.k=k;cells[k]=c;tr.append(c)}
+    tbl.append(tr);
+  }
+  const paint=c=>{if(!c||!c.dataset||!c.dataset.k)return;const k=c.dataset.k;if(tool==='n')delete mine[k];else mine[k]=tool;c.className='c '+(tool==='n'?'':tool);status.textContent=''};
+  let down=false;
+  tbl.addEventListener('pointerdown',e=>{down=true;paint(e.target.closest('td.c'));e.preventDefault()});
+  tbl.addEventListener('pointermove',e=>{if(!down)return;paint(document.elementFromPoint(e.clientX,e.clientY)?.closest?.('td.c'))});
+  addEventListener('pointerup',()=>down=false);
+  const tb={};
+  const mk=(v,txt,col)=>{tb[v]=el('button',{onclick:()=>{tool=v;for(const x in tb)tb[x].classList.toggle('on',x===v)}},el('span',{class:'sw',style:'background:'+col}),txt);return tb[v]};
+  const tools=el('div',{class:'tools'},mk('y','Disponible','var(--yes)'),mk('m','Quizás','var(--maybe)'),mk('n','No disponible','var(--no)'));
+  tb.y.classList.add('on');
+  const save=el('button',{class:'p',onclick:async()=>{
+    if(!name.trim())return status.textContent='Escribe tu nombre primero.';
+    if(!uid)return status.textContent=notReady();
+    try{await db.doc('events/'+id+'/avail/'+uid).set({name:name.trim(),slots:mine,t:Date.now()});status.textContent='✔ Guardado'}
+    catch(x){status.textContent='Error al guardar: '+msg(x)}
+  }},'Guardar mi disponibilidad');
+  const link=location.href.split('#')[0]+'#'+id;
+  const share=el('div',{class:'tools'},
+    el('button',{onclick:async()=>{try{await navigator.clipboard.writeText(link);share.firstChild.textContent='¡Copiado!'}catch(e){prompt('Copia este link:',link)}}},'Copiar link'),
+    el('button',{onclick:()=>window.open('https://wa.me/?text='+encodeURIComponent('Marca tu disponibilidad para "'+ev.name+'": '+link),'_blank')},'Compartir por WhatsApp'));
+  const resBox=el('div');
+  let loaded=false;
+  window.__rerender=people=>{
+    if(!loaded&&uid){const m=people.find(p=>p.id===uid);if(m){mine={...m.slots};if(!name){name=m.name;nameIn.value=name}for(const k in cells)cells[k].className='c '+(mine[k]||'')}loaded=true}
+    results(resBox,ev,slots,people);
+  };
+  $app.replaceChildren(
+    el('h1',{},ev.name),
+    el('div',{class:'card'},el('b',{},'Invita al grupo'),share),
+    el('div',{class:'card'},el('b',{},'1. Tu disponibilidad'),el('p',{class:'mut'},'Elige un tipo y arrastra sobre el calendario para pintar bloques de 30 min. Lo que no pintes cuenta como “no disponible”.'),
+      nameIn,tools,el('div',{class:'gw'},tbl),el('p'),save,' ',status),
+    el('div',{class:'card'},el('b',{},'2. Mejores horarios'),resBox));
+  window.__rerender(getPeople());
+}
+
+function results(box,ev,slots,people){
+  box.replaceChildren();
+  const N=people.length;
+  if(!N){box.append(el('p',{class:'mut'},'Aún nadie ha guardado su disponibilidad.'));return}
+  const names=el('p',{class:'mut'},'Han respondido ('+N+'): '+people.map(p=>p.name).join(', '));
+  box.append(names);
+  const ranges=[];
+  for(const d of ev.dates){
+    let cur=null;
+    for(const t of slots){
+      const y=[],m=[];
+      for(const p of people){const v=p.slots&&p.slots[d+'|'+t];if(v==='y')y.push(p.name);else if(v==='m')m.push(p.name)}
+      const sig=y.slice().sort().join(',')+'/'+m.slice().sort().join(',');
+      if(!y.length&&!m.length){cur=null;continue}
+      if(cur&&cur.sig===sig){cur.end=endOf(t);cur.n++}
+      else{cur={d,start:t,end:endOf(t),sig,y,m,n:1};ranges.push(cur)}
+    }
+  }
+  const cmp=(a,b)=>b.y.length-a.y.length||b.m.length-a.m.length||b.n-a.n||(a.d+a.start<b.d+b.start?-1:1);
+  const groups=[
+    ['✅ Todos disponibles',r=>r.y.length===N,'all'],
+    ['🟡 Todos pueden (disponible o quizás)',r=>r.y.length<N&&r.y.length+r.m.length===N,'some'],
+    ['Otros horarios con mayor coincidencia',r=>r.y.length+r.m.length<N,'']
+  ];
+  let any=false;
+  for(const[title,fn,cls]of groups){
+    let list=ranges.filter(fn).sort(cmp);
+    if(cls==='')list=list.slice(0,8);
+    if(!list.length)continue;any=true;
+    box.append(el('h2',{},title));
+    for(const r of list){
+      const no=people.map(p=>p.name).filter(n=>!r.y.includes(n)&&!r.m.includes(n));
+      box.append(el('div',{class:'res '+cls},
+        el('b',{},dlabel(r.d)+' · '+r.start+' – '+r.end+' ('+(r.n/2)+' h)'),
+        el('small',{},r.y.length+'/'+N+' disponibles'+(r.m.length?' + '+r.m.length+' quizás':'')),
+        el('small',{},'Sí: '+(r.y.join(', ')||'—')),
+        r.m.length?el('small',{},'Quizás: '+r.m.join(', ')):null,
+        no.length?el('small',{},'No: '+no.join(', ')):null));
+    }
+  }
+  if(!any)box.append(el('p',{class:'mut'},'Todavía no hay horarios en común.'));
+}
+boot();
+</script>
+</body>
+</html>
