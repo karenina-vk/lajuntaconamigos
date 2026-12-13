@@ -8,10 +8,10 @@
 // ===================================================================
 
 window.JUNTEMONOS_CONFIG = {
-  apiKey: "PEGA_AQUI",
-  authDomain: "PEGA_AQUI",
-  projectId: "PEGA_AQUI",
-  storageBucket: "PEGA_AQUI",
-  messagingSenderId: "PEGA_AQUI",
-  appId: "PEGA_AQUI"
+  apiKey: "AIzaSyD5BhFjcUKw_m8qNigUpNHQN3liF9ynUss",
+  authDomain: "lajuntaconamigos.firebaseapp.com",
+  projectId: "lajuntaconamigos",
+  storageBucket: "lajuntaconamigos.firebasestorage.app",
+  messagingSenderId: "763551560425",
+  appId: "1:763551560425:web:503a3ebe8393b26082b678"
 };
